@@ -1,0 +1,65 @@
+name: Costruisci immagine
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [Containerfile, .github/workflows/build.yml]
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: costruisci
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      BASE: ghcr.io/projectbluefin/dakota:stable
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Accesso al registro
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+          echo "IMMAGINE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+
+      - name: Dakota e' cambiata?
+        id: base
+        run: |
+          nuova=$(skopeo inspect --no-tags --format '{{.Digest}}' "docker://$BASE")
+          vecchia=$(skopeo inspect --no-tags --format '{{index .Labels "dakota.base.digest"}}' "docker://$IMMAGINE:latest" 2>/dev/null || true)
+          echo "nuova=$nuova vecchia=$vecchia"
+          echo "digest=$nuova" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$nuova" = "$vecchia" ]; then
+            echo "fare=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "fare=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Libera spazio sul computer di GitHub
+        if: steps.base.outputs.fare == 'si'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          df -h /
+
+      - name: Costruisci
+        if: steps.base.outputs.fare == 'si'
+        run: |
+          podman build \
+            --build-arg "BASE=${BASE%:*}@${{ steps.base.outputs.digest }}" \
+            --label "dakota.base.digest=${{ steps.base.outputs.digest }}" \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            -t "$IMMAGINE:latest" -f Containerfile .
+
+      - name: Pubblica
+        if: steps.base.outputs.fare == 'si'
+        run: |
+          podman push "$IMMAGINE:latest" "docker://$IMMAGINE:$(date -u +%Y%m%d)-$GITHUB_RUN_NUMBER"
+          podman push "$IMMAGINE:latest"
