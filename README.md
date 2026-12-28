@@ -1,0 +1,225 @@
+![bluefin-driftwm](images/header.png)
+
+# bluefin-driftwm
+
+**[English](#english) · [Italiano](#italiano)**
+
+---
+
+## English
+
+[Bluefin Dakota](https://docs.projectbluefin.io/dakota/) with the [driftwm](https://driftwm.dev) window manager built in. You get the same immutable system, with one more session to choose at login. GNOME stays where it is.
+
+This is a personal project. It is not affiliated with Bluefin or driftwm, and so far it has been tried on one ThinkPad T470.
+
+### How it works
+
+![How it works](images/how-it-works-en.png)
+
+Dakota has no `dnf` and no `rpm-ostree`, so programs cannot simply be added to the system. This repository builds a new image instead:
+
+1. The `Containerfile` starts from the official Dakota image and adds driftwm, the foot terminal, the fuzzel launcher and xwayland-satellite (for X11 apps). It never replaces a file that Dakota already ships.
+2. Every night GitHub checks for a new Dakota. If there is one, it rebuilds the image.
+3. If a library is missing, the build stops and nothing reaches your PC.
+
+### Install
+
+You need a PC that already runs `ghcr.io/projectbluefin/dakota:stable`. Check first:
+
+```bash
+sudo bootc status
+```
+
+Then switch and restart:
+
+```bash
+sudo bootc switch ghcr.io/ugeen65/bluefin-driftwm:latest
+systemctl reboot
+```
+
+At login, click your name, open the gear menu at the bottom right and choose **driftwm**. After that, update as usual with `ujust update`.
+
+### Go back
+
+To return to the official Bluefin:
+
+```bash
+sudo bootc switch ghcr.io/projectbluefin/dakota:stable
+systemctl reboot
+```
+
+If the PC does not start, choose the previous entry in the boot menu.
+
+### Using driftwm
+
+![One endless desktop](images/canvas-en.png)
+
+![The eight keys to start with](images/keys-en.png)
+
+If you get lost, press **Super+W** to see every window.
+
+<details>
+<summary><b>All shortcuts</b></summary>
+
+| Keys | Action |
+|---|---|
+| Super+Enter | terminal |
+| Super+D | application menu |
+| Super+Q | close window |
+| Alt+Tab / Alt+Shift+Tab | next / previous window |
+| Super+C | center window |
+| Super+M | fit window to screen |
+| Super+F | full screen |
+| Super+T | pin window to screen |
+| Super+arrows | go to nearest window |
+| Super+Shift+arrows | move window |
+| Super+Ctrl+arrows | move across the canvas |
+| Super+Alt+arrows | send window to another monitor |
+| Super+A | go to the starting point and back |
+| Super+Shift+1…4 | save position |
+| Super+1…4 | go to saved position |
+| Super+W | show all windows |
+| Super+Z or Super+0 | normal zoom |
+| Super+= / Super+- | zoom in / out |
+| Super+Ctrl+Shift+Q | quit |
+
+| Mouse | Action |
+|---|---|
+| Alt+left drag | move window |
+| Alt+right drag | resize window |
+| Drag the background | move across the canvas |
+| Wheel on the background | zoom |
+| Super+wheel | zoom anywhere |
+
+| Touchpad | Action |
+|---|---|
+| 3-finger swipe | move across the canvas |
+| 3-finger pinch | zoom |
+| Alt+3-finger swipe | resize window |
+| 4-finger swipe | go to nearest window |
+| 4-finger pinch in | show all windows |
+| 4-finger pinch out | go to the starting point and back |
+
+</details>
+
+Your settings go in `~/.config/driftwm/config.toml`. A full example is in `/etc/driftwm/config.reference.toml`.
+
+### Good to know
+
+- **No screen lock yet.** Super+L does nothing, because swaylock is not included. Do not leave the PC unattended in this session.
+- **No screenshots yet.** The Print key needs programs that are not included. Brightness and media keys may not work either.
+- **The image is not signed.** Install it only if you trust this repository.
+- **If the build fails**, your PC stays on the last good version and gets no security updates until the build is fixed.
+
+---
+
+## Italiano
+
+[Bluefin Dakota](https://docs.projectbluefin.io/dakota/) con dentro il window manager [driftwm](https://driftwm.dev). Il sistema immutabile è lo stesso, con una sessione in più da scegliere al login. GNOME resta al suo posto.
+
+È un progetto personale. Non è legato né a Bluefin né a driftwm, e per ora è stato provato su un solo ThinkPad T470.
+
+### Come funziona
+
+![Come funziona](images/how-it-works-it.png)
+
+Dakota non ha né `dnf` né `rpm-ostree`, quindi non si possono aggiungere programmi al sistema nel modo classico. Questo repository costruisce invece un'immagine nuova:
+
+1. Il `Containerfile` parte dall'immagine ufficiale di Dakota e aggiunge driftwm, il terminale foot, il menu fuzzel e xwayland-satellite (per le app X11). Non sostituisce mai un file già presente in Dakota.
+2. Ogni notte GitHub controlla se è uscita una Dakota nuova. Se c'è, rifà l'immagine.
+3. Se manca una libreria, la costruzione si ferma e al PC non arriva nulla.
+
+### Installazione
+
+Serve un PC che usa già `ghcr.io/projectbluefin/dakota:stable`. Prima controlla:
+
+```bash
+sudo bootc status
+```
+
+Poi cambia immagine e riavvia:
+
+```bash
+sudo bootc switch ghcr.io/ugeen65/bluefin-driftwm:latest
+systemctl reboot
+```
+
+Al login clicca sul tuo nome, apri l'ingranaggio in basso a destra e scegli **driftwm**. Da lì in poi aggiorni come sempre, con `ujust update`.
+
+### Tornare indietro
+
+Per tornare alla Bluefin ufficiale:
+
+```bash
+sudo bootc switch ghcr.io/projectbluefin/dakota:stable
+systemctl reboot
+```
+
+Se il PC non si avvia, scegli la voce precedente nel menu di avvio.
+
+### Usare driftwm
+
+![Una scrivania senza fine](images/canvas-it.png)
+
+![Gli otto tasti per cominciare](images/keys-it.png)
+
+Se ti perdi, premi **Super+W** per rivedere tutte le finestre.
+
+<details>
+<summary><b>Tutte le scorciatoie</b></summary>
+
+| Tasti | Cosa fa |
+|---|---|
+| Super+Invio | terminale |
+| Super+D | menu applicazioni |
+| Super+Q | chiude la finestra |
+| Alt+Tab / Alt+Shift+Tab | finestra successiva / precedente |
+| Super+C | centra la finestra |
+| Super+M | adatta la finestra allo schermo |
+| Super+F | schermo intero |
+| Super+T | fissa la finestra allo schermo |
+| Super+frecce | va alla finestra più vicina |
+| Super+Shift+frecce | sposta la finestra |
+| Super+Ctrl+frecce | si muove sul piano |
+| Super+Alt+frecce | manda la finestra a un altro monitor |
+| Super+A | va al punto di partenza e ritorno |
+| Super+Shift+1…4 | memorizza la posizione |
+| Super+1…4 | torna alla posizione memorizzata |
+| Super+W | mostra tutte le finestre |
+| Super+Z o Super+0 | zoom normale |
+| Super+= / Super+- | ingrandisce / rimpicciolisce |
+| Super+Ctrl+Shift+Q | esce |
+
+| Mouse | Cosa fa |
+|---|---|
+| Alt+trascina col sinistro | sposta la finestra |
+| Alt+trascina col destro | ridimensiona la finestra |
+| Trascina lo sfondo | si muove sul piano |
+| Rotella sullo sfondo | zoom |
+| Super+rotella | zoom ovunque |
+
+| Touchpad | Cosa fa |
+|---|---|
+| 3 dita, scorri | si muove sul piano |
+| 3 dita, pizzica | zoom |
+| Alt+3 dita, scorri | ridimensiona la finestra |
+| 4 dita, scorri | va alla finestra più vicina |
+| 4 dita, chiudi | mostra tutte le finestre |
+| 4 dita, apri | va al punto di partenza e ritorno |
+
+</details>
+
+Le tue impostazioni vanno in `~/.config/driftwm/config.toml`. Un esempio completo è in `/etc/driftwm/config.reference.toml`.
+
+### Da sapere
+
+- **Manca ancora il blocco schermo.** Super+L non fa nulla, perché swaylock non è incluso. In questa sessione non lasciare il PC incustodito.
+- **Manca ancora la cattura schermo.** Il tasto Stamp usa programmi che non sono inclusi. Anche luminosità e tasti multimediali potrebbero non rispondere.
+- **L'immagine non è firmata.** Installala solo se ti fidi di questo repository.
+- **Se la costruzione fallisce**, il PC resta sull'ultima versione buona e non riceve aggiornamenti di sicurezza finché non viene sistemata.
+
+---
+
+**Credits / Crediti:** [Bluefin](https://projectbluefin.io) · [driftwm](https://github.com/malbiruk/driftwm) (GPL-3.0-or-later) · [Terra](https://terra.fyralabs.com) · foot · fuzzel · xwayland-satellite
+
+*The pictures are illustrations, not screenshots. / Le immagini sono illustrazioni, non foto dello schermo.*
