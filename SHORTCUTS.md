@@ -48,9 +48,9 @@ The screen is a window onto an endless canvas: you move around and zoom. **If yo
 | **Super+S** | control center: network, VPN, audio, battery |
 | **Super+O** | focus options: follow the mouse, border, dimming |
 | **Super+I** | GNOME Settings |
-| **Super+L** | lock the screen (new, still being tested) |
+| **Super+L** | lock the screen |
 
-When locked, the screen is plain black: type your password and press Enter. If it does not accept it, unlock from another PC over SSH with `pkill -USR1 swaylock`.
+When locked, the screen is dark grey with a circle: type your password and press Enter. If it does not accept it, unlock from another PC over SSH with `pkill -USR1 swaylock`.
 
 ## Screenshots
 

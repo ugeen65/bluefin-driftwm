@@ -1,0 +1,4 @@
+#!/bin/bash
+# driftwm-idle - started with driftwm: locks the screen before every suspend,
+# however it is requested. The empty config avoids any distribution timeout.
+exec swayidle -w -C /dev/null before-sleep driftwm-lock lock driftwm-lock

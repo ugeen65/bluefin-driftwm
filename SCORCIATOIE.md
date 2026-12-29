@@ -48,9 +48,9 @@ Lo schermo è una finestra su un piano infinito: ci si sposta e si fa zoom. **Se
 | **Super+S** | centro di controllo: rete, VPN, audio, batteria |
 | **Super+O** | opzioni della finestra attiva: segue il mouse, bordo, attenuazione |
 | **Super+I** | Impostazioni di GNOME |
-| **Super+L** | blocca lo schermo (nuovo, ancora in prova) |
+| **Super+L** | blocca lo schermo |
 
-Con lo schermo bloccato vedi tutto nero: scrivi la password e premi Invio. Se non la accetta, sblocca da un altro PC via SSH con `pkill -USR1 swaylock`.
+Con lo schermo bloccato vedi grigio scuro con un cerchio: scrivi la password e premi Invio. Se non la accetta, sblocca da un altro PC via SSH con `pkill -USR1 swaylock`.
 
 ## Foto dello schermo
 

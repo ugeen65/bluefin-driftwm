@@ -28,7 +28,7 @@ This is a personal project. It is not affiliated with Bluefin or driftwm, and so
 
 Dakota has no `dnf` and no `rpm-ostree`, so programs cannot simply be added to the system. This repository builds a new image instead:
 
-1. The `Containerfile` starts from the official Dakota image and adds driftwm, the foot terminal, the fuzzel launcher, xwayland-satellite (for X11 apps), kanshi and wlr-randr (monitors), grim, slurp and wl-clipboard (screenshots), Noctalia (panel) and swaylock (screen lock). It never replaces a file that Dakota already ships.
+1. The `Containerfile` starts from the official Dakota image and adds driftwm, the foot terminal, the fuzzel launcher, xwayland-satellite (for X11 apps), kanshi and wlr-randr (monitors), grim, slurp and wl-clipboard (screenshots), Noctalia (panel), swaylock and swayidle (screen lock). It never replaces a file that Dakota already ships.
 2. Every night GitHub checks for a new Dakota. If there is one, it rebuilds the image.
 3. If a library is missing, the build stops and nothing reaches your PC.
 
@@ -96,6 +96,14 @@ To change the panel, open its own settings with `noctalia msg settings-toggle`.
 | Super+L | lock the screen |
 
 Screenshots are saved in a `Schermate` folder inside your pictures folder, and copied to the clipboard.
+
+### Lock and suspend
+
+Press **Super+L** to lock the screen, or use the power button in the panel: it has Lock, Log out, Suspend, Restart and Shut down. The screen turns dark grey with a circle in the middle: type your password and press Enter.
+
+The screen also locks by itself **before every suspend**, so the password is asked when the PC wakes up. It does not lock by itself when you simply stop using the PC.
+
+If the image was installed before this feature, run `driftwm-setup` once, then log out and back in.
 
 ### The background
 
@@ -193,7 +201,7 @@ Your settings go in `~/.config/driftwm/config.toml`. A full example is in `/etc/
 
 ### Good to know
 
-- **The screen lock is new** and still being tested. The screen goes plain black: type your password and press Enter. If it does not accept it, unlock from another PC over SSH with `pkill -USR1 swaylock`.
+- **If the lock screen does not accept your password**, unlock from another PC over SSH with `pkill -USR1 swaylock`.
 - **Media keys** may not work yet.
 - **The image is not signed.** Install it only if you trust this repository.
 - **If the build fails**, your PC stays on the last good version and gets no security updates until the build is fixed.
@@ -234,7 +242,7 @@ This project is not affiliated with Sunlight.
 
 Dakota non ha né `dnf` né `rpm-ostree`, quindi non si possono aggiungere programmi al sistema nel modo classico. Questo repository costruisce invece un'immagine nuova:
 
-1. Il `Containerfile` parte dall'immagine ufficiale di Dakota e aggiunge driftwm, il terminale foot, il menu fuzzel, xwayland-satellite (per le app X11), kanshi e wlr-randr (monitor), grim, slurp e wl-clipboard (cattura schermo), Noctalia (pannello) e swaylock (blocco schermo). Non sostituisce mai un file già presente in Dakota.
+1. Il `Containerfile` parte dall'immagine ufficiale di Dakota e aggiunge driftwm, il terminale foot, il menu fuzzel, xwayland-satellite (per le app X11), kanshi e wlr-randr (monitor), grim, slurp e wl-clipboard (cattura schermo), Noctalia (pannello), swaylock e swayidle (blocco schermo). Non sostituisce mai un file già presente in Dakota.
 2. Ogni notte GitHub controlla se è uscita una Dakota nuova. Se c'è, rifà l'immagine.
 3. Se manca una libreria, la costruzione si ferma e al PC non arriva nulla.
 
@@ -302,6 +310,14 @@ Per cambiare il pannello apri le sue impostazioni con `noctalia msg settings-tog
 | Super+L | blocca lo schermo |
 
 Le foto finiscono nella cartella `Schermate`, dentro quella delle immagini, e anche negli appunti.
+
+### Bloccare e sospendere
+
+Premi **Super+L** per bloccare lo schermo, oppure usa il pulsante di spegnimento nel pannello: ha Blocca, Disconnetti, Sospendi, Riavvia e Spegni. Lo schermo diventa grigio scuro con un cerchio al centro: scrivi la password e premi Invio.
+
+Lo schermo si blocca da solo anche **prima di ogni sospensione**, quindi al risveglio viene chiesta la password. Non si blocca da solo se semplicemente smetti di usare il PC.
+
+Se hai installato l'immagine prima di questa funzione, lancia `driftwm-configura` una volta, poi esci e rientra.
 
 ### Lo sfondo
 
@@ -399,7 +415,7 @@ Le tue impostazioni vanno in `~/.config/driftwm/config.toml`. Un esempio complet
 
 ### Da sapere
 
-- **Il blocco schermo è nuovo** e ancora in prova. Lo schermo diventa tutto nero: scrivi la password e premi Invio. Se non la accetta, sblocca da un altro PC via SSH con `pkill -USR1 swaylock`.
+- **Se lo schermo bloccato non accetta la password**, sblocca da un altro PC via SSH con `pkill -USR1 swaylock`.
 - **I tasti multimediali** potrebbero ancora non rispondere.
 - **L'immagine non è firmata.** Installala solo se ti fidi di questo repository.
 - **Se la costruzione fallisce**, il PC resta sull'ultima versione buona e non riceve aggiornamenti di sicurezza finché non viene sistemata.

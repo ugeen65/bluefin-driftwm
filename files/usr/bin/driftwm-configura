@@ -28,13 +28,15 @@ for f in driftwm noctalia fuzzel xdg-desktop-portal; do cp -a "$CONF/$f" "$COPIA
 
 # --- driftwm ---------------------------------------------------------------
 # avvio automatico del pannello (deve stare prima di ogni [sezione])
-if ! grep -q '^autostart.*"noctalia"' "$D"; then
+# noctalia = pannello, driftwm-idle = blocca lo schermo prima di sospendere
+for p in noctalia driftwm-idle; do
+  grep -q "^autostart.*\"$p\"" "$D" && continue
   if grep -q '^autostart *= *\[' "$D"; then
-    sed -i 's/^autostart *= *\[/autostart = ["noctalia", /' "$D"
+    sed -i "s/^autostart *= *\[/autostart = [\"$p\", /" "$D"
   else
-    { printf 'autostart = ["noctalia"]\n\n'; cat "$D"; } > "$D.nuovo" && mv "$D.nuovo" "$D"
+    { printf 'autostart = ["%s"]\n\n' "$p"; cat "$D"; } > "$D.nuovo" && mv "$D.nuovo" "$D"
   fi
-fi
+done
 
 grep -q '^\[keybindings\]' "$D" || printf '\n[keybindings]\n' >> "$D"
 tasto() { # tasto "combinazione" "azione"
@@ -47,6 +49,7 @@ elif flatpak info app.devsuite.Ptyxis >/dev/null 2>&1; then
   tasto "mod+return" "exec flatpak run app.devsuite.Ptyxis --new-window"
 fi
 tasto "mod+s" "spawn noctalia msg panel-toggle control-center"
+tasto "mod+l" "spawn driftwm-lock"
 tasto "mod+o" "spawn driftwm-options"
 tasto "mod+k" "spawn driftwm-keys"
 tasto "mod+i" "exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center"
@@ -91,6 +94,36 @@ end = ["tray", "notifications", "network", "bluetooth", "volume", "brightness", 
 EOF
 fi
 
+# menu del pulsante di spegnimento: blocca, esci, sospendi, riavvia, spegni
+if ! grep -qs 'shell\.session' "$CONF"/noctalia/*.toml; then
+  if [ "$IT" = 1 ]; then blocca="Blocca"; else blocca="Lock"; fi
+  cat > "$CONF/noctalia/session-menu.toml" <<EOF
+[[shell.session.actions]]
+action = "command"
+label = "$blocca"
+glyph = "lock"
+command = "driftwm-lock"
+shortcut = "1"
+
+[[shell.session.actions]]
+action = "logout"
+shortcut = "2"
+
+[[shell.session.actions]]
+action = "suspend"
+shortcut = "3"
+
+[[shell.session.actions]]
+action = "reboot"
+shortcut = "4"
+
+[[shell.session.actions]]
+action = "shutdown"
+variant = "destructive"
+shortcut = "5"
+EOF
+fi
+
 # --- menu e colori scuri -----------------------------------------------------
 [ -e "$CONF/fuzzel/fuzzel.ini" ] || cat > "$CONF/fuzzel/fuzzel.ini" <<'EOF'
 [colors]
@@ -131,6 +164,7 @@ if [ "$PRIMO" = 1 ]; then
   # applica subito tutto, senza dover uscire e rientrare
   driftwm msg action reload-config
   systemctl --user try-restart xdg-desktop-portal.service
+  driftwm-idle &
   exec noctalia
 fi
 

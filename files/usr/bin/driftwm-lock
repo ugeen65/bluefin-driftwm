@@ -1,0 +1,4 @@
+#!/bin/bash
+# driftwm-lock - lock the screen now (Super+L). Type the password, then Enter.
+pgrep -x -u "$(id -u)" swaylock >/dev/null && exit 0
+exec swaylock -f -c 1e1e1e --indicator-idle-visible
