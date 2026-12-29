@@ -171,6 +171,12 @@ Your settings go in `~/.config/driftwm/config.toml`. A full example is in `/etc/
 - **The image is not signed.** Install it only if you trust this repository.
 - **If the build fails**, your PC stays on the last good version and gets no security updates until the build is fixed.
 
+### Similar projects
+
+- **[Sunlight](https://github.com/spacefarm-digital/sunlight)**: the same idea for the Mac. It puts all your windows on an infinite canvas. Free and open source (MIT), for macOS 15 or later on Apple silicon.
+
+This project is not affiliated with Sunlight.
+
 ---
 
 ## Italiano
@@ -343,6 +349,12 @@ Le tue impostazioni vanno in `~/.config/driftwm/config.toml`. Un esempio complet
 - **I tasti multimediali** potrebbero ancora non rispondere.
 - **L'immagine non è firmata.** Installala solo se ti fidi di questo repository.
 - **Se la costruzione fallisce**, il PC resta sull'ultima versione buona e non riceve aggiornamenti di sicurezza finché non viene sistemata.
+
+### Progetti simili
+
+- **[Sunlight](https://github.com/spacefarm-digital/sunlight)**: la stessa idea, ma per Mac. Mette tutte le finestre su un piano infinito. È gratuito e open source (MIT), per macOS 15 o successivi con processore Apple.
+
+Questo progetto non è legato a Sunlight.
 
 ---
 
