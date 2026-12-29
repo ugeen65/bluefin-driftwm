@@ -77,6 +77,7 @@ RUN set -eu; \
     test -x /out/usr/bin/driftwm-configura; \
     test -x /out/usr/bin/driftwm-background; \
     test -x /out/usr/bin/driftwm-keys; \
+    test -x /out/usr/bin/driftwm-options; \
     test -e /out/etc/xdg/autostart/driftwm-first-run.desktop; \
     /out/usr/bin/driftwm --version; \
     /out/usr/bin/noctalia --version; \

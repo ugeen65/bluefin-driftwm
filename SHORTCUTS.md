@@ -46,6 +46,7 @@ The screen is a window onto an endless canvas: you move around and zoom. **If yo
 | Keys | Action |
 |---|---|
 | **Super+S** | control center: network, VPN, audio, battery |
+| **Super+O** | focus options: follow the mouse, border, dimming |
 | **Super+I** | GNOME Settings |
 | **Super+L** | lock the screen (new, still being tested) |
 

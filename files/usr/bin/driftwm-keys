@@ -31,6 +31,7 @@ Super+=                           zoom in
 Super+-                           zoom out
 —— PANEL AND SETTINGS ——
 Super+S                           control center: network, VPN, audio, battery
+Super+O                           focus options: follow the mouse, border, dimming
 Super+I                           GNOME Settings
 Super+L                           lock the screen (new, still being tested)
 —— SCREENSHOTS ——
@@ -92,6 +93,7 @@ Super+=                           ingrandisce
 Super+-                           rimpicciolisce
 —— PANNELLO E IMPOSTAZIONI ——
 Super+S                           centro di controllo: rete, VPN, audio, batteria
+Super+O                           opzioni della finestra attiva: segue il mouse, bordo...
 Super+I                           Impostazioni di GNOME
 Super+L                           blocca lo schermo (nuovo, ancora in prova)
 —— FOTO DELLO SCHERMO ——

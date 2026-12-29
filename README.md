@@ -86,6 +86,7 @@ To change the panel, open its own settings with `noctalia msg settings-toggle`.
 |---|---|
 | Super+K | list of all shortcuts; type to search |
 | Super+S | control center |
+| Super+O | focus options: follow the mouse, border, dimming |
 | Super+I | GNOME Settings |
 | Print | screenshot of an area, or click for the whole screen |
 | Shift+Print | screenshot of the whole screen |
@@ -268,6 +269,7 @@ Per cambiare il pannello apri le sue impostazioni con `noctalia msg settings-tog
 |---|---|
 | Super+K | elenco di tutte le scorciatoie; scrivi per cercare |
 | Super+S | centro di controllo |
+| Super+O | opzioni della finestra attiva: segue il mouse, bordo, attenuazione |
 | Super+I | Impostazioni di GNOME |
 | Stamp | fotografa una zona, o tutto lo schermo con un clic |
 | Shift+Stamp | fotografa tutto lo schermo |

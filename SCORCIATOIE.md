@@ -46,6 +46,7 @@ Lo schermo è una finestra su un piano infinito: ci si sposta e si fa zoom. **Se
 | Tasti | Cosa fa |
 |---|---|
 | **Super+S** | centro di controllo: rete, VPN, audio, batteria |
+| **Super+O** | opzioni della finestra attiva: segue il mouse, bordo, attenuazione |
 | **Super+I** | Impostazioni di GNOME |
 | **Super+L** | blocca lo schermo (nuovo, ancora in prova) |
 

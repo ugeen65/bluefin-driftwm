@@ -1,0 +1,78 @@
+#!/bin/bash
+# driftwm-options (opzioni) - small window to switch focus options on and off
+# Bound to Super+O. Enter switches the selected line, Esc closes.
+case "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" in it*) IT=1 ;; *) IT=0 ;; esac
+export LC_ALL=C.UTF-8
+C="${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/config.toml"
+mkdir -p "${C%/*}" && touch "$C" || exit 1
+pkill -x -u "$(id -u)" fuzzel && exit 0
+
+# leggi SEZIONE CHIAVE   (sezione vuota = prima di ogni [sezione])
+leggi() {
+  awk -v s="$1" -v k="$2" '
+    /^[[:space:]]*\[/ { cur=$0; gsub(/^[[:space:]]*\[|\][[:space:]]*(#.*)?$/, "", cur); next }
+    cur==s && $0 ~ "^[[:space:]]*" k "[[:space:]]*=" { v=$0; sub(/^[^=]*=[[:space:]]*/, "", v); sub(/[[:space:]]*(#.*)?$/, "", v); print v; exit }' "$C"
+}
+
+# scrivi SEZIONE CHIAVE VALORE
+scrivi() {
+  local n
+  n=$(mktemp "$C.XXXXXX") || return 1
+  awk -v s="$1" -v k="$2" -v v="$3" '
+    { r[NR]=$0 }
+    END {
+      cur=""; testa=0; riga=0
+      for (i=1; i<=NR; i++) {
+        if (r[i] ~ /^[[:space:]]*\[/) {
+          cur=r[i]; gsub(/^[[:space:]]*\[|\][[:space:]]*(#.*)?$/, "", cur)
+          if (cur==s && !testa) testa=i
+        } else if (cur==s && !riga && r[i] ~ "^[[:space:]]*" k "[[:space:]]*=") riga=i
+      }
+      if (!riga && s=="") print k " = " v
+      for (i=1; i<=NR; i++) {
+        print (i==riga ? k " = " v : r[i])
+        if (!riga && s!="" && i==testa) print k " = " v
+      }
+      if (!riga && s!="" && !testa) print "\n[" s "]\n" k " = " v
+    }' "$C" > "$n" && cat "$n" > "$C"
+  rm -f "$n"
+}
+
+spunta() { if [ "$1" = 1 ]; then printf '[x]'; else printf '[ ]'; fi; }
+diverso() { case "$1" in ''|"$2"|"$3") echo 0 ;; *) echo 1 ;; esac; }
+
+while true; do
+  mouse=0; [ "$(leggi '' focus_follows_mouse)" = true ] && mouse=1
+  bordo=$(diverso "$(leggi decorations border_width)" 0 0.0)
+  clic=0; [ "$(leggi navigation auto_navigate_on_click)" = true ] && clic=1
+  attenua=$(diverso "$(leggi decorations opacity)" 1 1.0)
+  if [ "$IT" = 1 ]; then
+    voci=("La finestra sotto il mouse diventa attiva, senza cliccare" "Bordo azzurro attorno alla finestra attiva" "Un clic su una finestra a metà la porta tutta in vista" "Attenua le finestre non attive")
+    titolo="Invio cambia, Esc chiude: "
+  else
+    voci=("The window under the mouse becomes active, without clicking" "Blue border around the active window" "Clicking a partly hidden window brings it fully into view" "Dim the windows that are not active")
+    titolo="Enter switches, Esc closes: "
+  fi
+  scelta=$(printf '1  %s  %s\n2  %s  %s\n3  %s  %s\n4  %s  %s\n' \
+    "$(spunta $mouse)" "${voci[0]}" "$(spunta $bordo)" "${voci[1]}" \
+    "$(spunta $clic)" "${voci[2]}" "$(spunta $attenua)" "${voci[3]}" |
+    fuzzel --dmenu --prompt "$titolo" --width 72 --lines 4) || exit 0
+
+  prima=$(mktemp) && cp "$C" "$prima" || exit 1
+  case "$scelta" in
+    1*) if [ $mouse = 1 ]; then scrivi '' focus_follows_mouse false; else scrivi '' focus_follows_mouse true; fi ;;
+    2*) if [ $bordo = 1 ]; then scrivi decorations border_width 0; else
+          scrivi decorations border_width 3
+          scrivi decorations border_color_focused '"#62a0ea"'
+        fi ;;
+    3*) if [ $clic = 1 ]; then scrivi navigation auto_navigate_on_click false; else scrivi navigation auto_navigate_on_click true; fi ;;
+    4*) if [ $attenua = 1 ]; then scrivi decorations opacity 1.0; else scrivi decorations opacity 0.8; fi ;;
+    *) rm -f "$prima"; exit 0 ;;
+  esac
+  if driftwm --config "$C" --check-config >/dev/null 2>&1; then
+    driftwm msg action reload-config >/dev/null 2>&1
+  else
+    cat "$prima" > "$C"   # qualcosa non va: rimette com'era
+  fi
+  rm -f "$prima"
+done

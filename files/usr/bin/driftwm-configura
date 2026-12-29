@@ -47,6 +47,7 @@ elif flatpak info app.devsuite.Ptyxis >/dev/null 2>&1; then
   tasto "mod+return" "exec flatpak run app.devsuite.Ptyxis --new-window"
 fi
 tasto "mod+s" "spawn noctalia msg panel-toggle control-center"
+tasto "mod+o" "spawn driftwm-options"
 tasto "mod+k" "spawn driftwm-keys"
 tasto "mod+i" "exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center"
 tasto "Print" "spawn schermata area"
@@ -60,6 +61,7 @@ grep -q '^\[decorations\]' "$D" || cat >> "$D" <<'EOF'
 [decorations]
 bg_color = "#1e1e1e"
 fg_color = "#dddddd"
+border_width = 3
 border_color = "#333333"
 border_color_focused = "#62a0ea"
 EOF
