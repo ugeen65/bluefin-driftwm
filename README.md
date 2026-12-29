@@ -118,6 +118,8 @@ You can also set any color directly, for example `driftwm-background a0b0c0`.
 
 If you get lost, press **Super+W** to see every window.
 
+**[All shortcuts on one page](SHORTCUTS.md)**
+
 <details>
 <summary><b>All shortcuts</b></summary>
 
@@ -296,6 +298,8 @@ Puoi anche mettere un colore qualsiasi, per esempio `sfondi a0b0c0`.
 ![Gli otto tasti per cominciare](images/keys-it.png)
 
 Se ti perdi, premi **Super+W** per rivedere tutte le finestre.
+
+**[Tutte le scorciatoie in una pagina](SCORCIATOIE.md)**
 
 <details>
 <summary><b>Tutte le scorciatoie</b></summary>
