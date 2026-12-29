@@ -14,6 +14,8 @@ It comes ready to use:
 
 - **[Noctalia](https://docs.noctalia.dev) panel**: a bar at the top with network, VPN, Bluetooth, volume, battery and notifications ([more](#the-panel))
 - **Backgrounds**: ten plain colors to pick from a menu, or any color you like ([more](#the-background))
+- **Focus options** in a small window: follow the mouse, border, dimming ([more](#the-active-window-choose-how-it-behaves))
+- **Shortcut list** always at hand with Super+K ([more](#forgot-a-shortcut))
 - **Automatic setup** at the first login, with nothing to configure by hand ([more](#first-login-everything-is-set-up-for-you))
 
 ![bluefin-driftwm in use: panel, launcher and windows on the canvas](images/desktop-blue.png)
@@ -112,6 +114,27 @@ driftwm-background
 
 You can also set any color directly, for example `driftwm-background a0b0c0`.
 
+### The active window: choose how it behaves
+
+![The options window](images/options-en.png)
+
+The active window is the one that receives what you type. Press **Super+O** to open a small window with four options, and switch each one on or off:
+
+| Option | What it does |
+|---|---|
+| Follow the mouse | the window under the pointer becomes active, with no need to click |
+| Blue border | a border shows at a glance which window is active |
+| Click brings into view | clicking a window that is partly off screen moves the view to show all of it |
+| Dim the others | the windows that are not active become slightly transparent |
+
+Changes apply right away and stay after a restart. On a new setup only the blue border is on. From a terminal, the same window opens with `driftwm-options`.
+
+### Forgot a shortcut?
+
+Press **Super+K**: a list of all the shortcuts opens on top of your windows. Type to search it, for example `zoom`. Esc closes it.
+
+If you installed this image before these two keys were added, run `driftwm-setup` once, then log out and back in.
+
 ### Using driftwm
 
 ![One endless desktop](images/canvas-en.png)
@@ -191,6 +214,8 @@ This project is not affiliated with Sunlight.
 
 - **Pannello [Noctalia](https://docs.noctalia.dev)**: una barra in alto con rete, VPN, Bluetooth, volume, batteria e notifiche ([dettagli](#il-pannello))
 - **Sfondi**: dieci tinte unite da scegliere con un menu, oppure il colore che vuoi ([dettagli](#lo-sfondo))
+- **Opzioni della finestra attiva** in una finestrella: segue il mouse, bordo, attenuazione ([dettagli](#la-finestra-attiva-scegli-come-si-comporta))
+- **Elenco delle scorciatoie** sempre a portata di mano con Super+K ([dettagli](#non-ricordi-una-scorciatoia))
 - **Configurazione automatica** al primo accesso, senza impostare nulla a mano ([dettagli](#primo-accesso-si-configura-tutto-da-solo))
 
 ![bluefin-driftwm in uso: pannello, menu e finestre sul piano](images/desktop-blue.png)
@@ -294,6 +319,27 @@ sfondi
 </table>
 
 Puoi anche mettere un colore qualsiasi, per esempio `sfondi a0b0c0`.
+
+### La finestra attiva: scegli come si comporta
+
+![La finestrella delle opzioni](images/options-it.png)
+
+La finestra attiva è quella che riceve ciò che scrivi. Premi **Super+O** per aprire una finestrella con quattro opzioni, da accendere o spegnere una per una:
+
+| Opzione | Cosa fa |
+|---|---|
+| Segue il mouse | la finestra sotto il puntatore diventa attiva, senza bisogno di cliccare |
+| Bordo azzurro | un bordo mostra a colpo d'occhio qual è la finestra attiva |
+| Un clic la porta in vista | cliccando una finestra in parte fuori dallo schermo, la vista si sposta per mostrarla tutta |
+| Attenua le altre | le finestre non attive diventano un po' trasparenti |
+
+Le modifiche sono immediate e restano dopo il riavvio. In una configurazione nuova è acceso solo il bordo azzurro. Da terminale la stessa finestrella si apre con `opzioni`.
+
+### Non ricordi una scorciatoia?
+
+Premi **Super+K**: sopra le finestre si apre l'elenco di tutte le scorciatoie. Scrivi per cercare, per esempio `zoom`. Esc lo chiude.
+
+Se hai installato l'immagine prima che arrivassero questi due tasti, lancia `driftwm-configura` una volta, poi esci e rientra.
 
 ### Usare driftwm
 

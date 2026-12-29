@@ -94,6 +94,8 @@ They are saved in `Schermate`, inside your pictures folder, and copied to the cl
 | Command | Action |
 |---|---|
 | `driftwm-background` | choose the background color |
+| `driftwm-options` | focus options, same as Super+O |
+| `driftwm-keys` | shortcut list, same as Super+K |
 | `driftwm-setup` | add missing settings, after a backup |
 | `driftwm --check-config` | check the configuration file |
 | `ujust update` | update the system |

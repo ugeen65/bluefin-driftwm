@@ -94,6 +94,8 @@ Finiscono in `Schermate`, dentro la cartella delle immagini, e negli appunti.
 | Comando | Cosa fa |
 |---|---|
 | `sfondi` | sceglie il colore dello sfondo |
+| `opzioni` | opzioni della finestra attiva, come Super+O |
+| `scorciatoie` | elenco delle scorciatoie, come Super+K |
 | `driftwm-configura` | aggiunge le impostazioni che mancano, dopo una copia |
 | `driftwm --check-config` | controlla il file di configurazione |
 | `ujust update` | aggiorna il sistema |
