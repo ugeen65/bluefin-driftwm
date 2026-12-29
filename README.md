@@ -18,7 +18,7 @@ This is a personal project. It is not affiliated with Bluefin or driftwm, and so
 
 Dakota has no `dnf` and no `rpm-ostree`, so programs cannot simply be added to the system. This repository builds a new image instead:
 
-1. The `Containerfile` starts from the official Dakota image and adds driftwm, the foot terminal, the fuzzel launcher and xwayland-satellite (for X11 apps). It never replaces a file that Dakota already ships.
+1. The `Containerfile` starts from the official Dakota image and adds driftwm, the foot terminal, the fuzzel launcher, xwayland-satellite (for X11 apps), kanshi and wlr-randr (monitors), and grim, slurp and wl-clipboard (screenshots). It never replaces a file that Dakota already ships.
 2. Every night GitHub checks for a new Dakota. If there is one, it rebuilds the image.
 3. If a library is missing, the build stops and nothing reaches your PC.
 
@@ -107,7 +107,8 @@ Your settings go in `~/.config/driftwm/config.toml`. A full example is in `/etc/
 ### Good to know
 
 - **No screen lock yet.** Super+L does nothing, because swaylock is not included. Do not leave the PC unattended in this session.
-- **No screenshots yet.** The Print key needs programs that are not included. Brightness and media keys may not work either.
+- **Screenshots** go to the clipboard: Print for the whole screen, Shift+Print for an area.
+- **Brightness and media keys** may not work yet.
 - **The image is not signed.** Install it only if you trust this repository.
 - **If the build fails**, your PC stays on the last good version and gets no security updates until the build is fixed.
 
@@ -125,7 +126,7 @@ Your settings go in `~/.config/driftwm/config.toml`. A full example is in `/etc/
 
 Dakota non ha né `dnf` né `rpm-ostree`, quindi non si possono aggiungere programmi al sistema nel modo classico. Questo repository costruisce invece un'immagine nuova:
 
-1. Il `Containerfile` parte dall'immagine ufficiale di Dakota e aggiunge driftwm, il terminale foot, il menu fuzzel e xwayland-satellite (per le app X11). Non sostituisce mai un file già presente in Dakota.
+1. Il `Containerfile` parte dall'immagine ufficiale di Dakota e aggiunge driftwm, il terminale foot, il menu fuzzel, xwayland-satellite (per le app X11), kanshi e wlr-randr (monitor), e grim, slurp e wl-clipboard (cattura schermo). Non sostituisce mai un file già presente in Dakota.
 2. Ogni notte GitHub controlla se è uscita una Dakota nuova. Se c'è, rifà l'immagine.
 3. Se manca una libreria, la costruzione si ferma e al PC non arriva nulla.
 
@@ -214,7 +215,8 @@ Le tue impostazioni vanno in `~/.config/driftwm/config.toml`. Un esempio complet
 ### Da sapere
 
 - **Manca ancora il blocco schermo.** Super+L non fa nulla, perché swaylock non è incluso. In questa sessione non lasciare il PC incustodito.
-- **Manca ancora la cattura schermo.** Il tasto Stamp usa programmi che non sono inclusi. Anche luminosità e tasti multimediali potrebbero non rispondere.
+- **La cattura schermo** finisce negli appunti: Stamp per tutto lo schermo, Shift+Stamp per una zona.
+- **Luminosità e tasti multimediali** potrebbero ancora non rispondere.
 - **L'immagine non è firmata.** Installala solo se ti fidi di questo repository.
 - **Se la costruzione fallisce**, il PC resta sull'ultima versione buona e non riceve aggiornamenti di sicurezza finché non viene sistemata.
 
