@@ -187,9 +187,9 @@ Your settings go in `~/.config/driftwm/config.toml`. A full example is in `/etc/
 
 ### Video
 
-[![Guarda il video su YouTube](https://img.youtube.com/vi/Eu3gDFLfk8s/hqdefault.jpg)](https://www.youtube.com/watch?v=Eu3gDFLfk8s)
+[![Video di morrolinux](https://img.youtube.com/vi/Eu3gDFLfk8s/hqdefault.jpg)](https://www.youtube.com/watch?v=Eu3gDFLfk8s)
 
-[Guarda il video su YouTube](https://www.youtube.com/watch?v=Eu3gDFLfk8s)
+[Video di morrolinux](https://www.youtube.com/watch?v=Eu3gDFLfk8s)
 
 È un progetto personale. Non è legato né a Bluefin né a driftwm, e per ora è stato provato su due portatili: un ThinkPad T470 e un ThinkPad T16 con monitor esterno.
 
