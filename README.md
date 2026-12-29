@@ -10,6 +10,12 @@
 
 [Bluefin Dakota](https://docs.projectbluefin.io/dakota/) with the [driftwm](https://driftwm.dev) window manager built in. You get the same immutable system, with one more session to choose at login. GNOME stays where it is.
 
+It comes ready to use:
+
+- **[Noctalia](https://docs.noctalia.dev) panel**: a bar at the top with network, VPN, Bluetooth, volume, battery and notifications ([more](#the-panel))
+- **Backgrounds**: ten plain colors to pick from a menu, or any color you like ([more](#the-background))
+- **Automatic setup** at the first login, with nothing to configure by hand ([more](#first-login-everything-is-set-up-for-you))
+
 This is a personal project. It is not affiliated with Bluefin or driftwm, and so far it has been tried on two laptops: a ThinkPad T470 and a ThinkPad T16 with an external monitor.
 
 ### How it works
@@ -157,6 +163,12 @@ Your settings go in `~/.config/driftwm/config.toml`. A full example is in `/etc/
 ## Italiano
 
 [Bluefin Dakota](https://docs.projectbluefin.io/dakota/) con dentro il window manager [driftwm](https://driftwm.dev). Il sistema immutabile è lo stesso, con una sessione in più da scegliere al login. GNOME resta al suo posto.
+
+È già pronta da usare:
+
+- **Pannello [Noctalia](https://docs.noctalia.dev)**: una barra in alto con rete, VPN, Bluetooth, volume, batteria e notifiche ([dettagli](#il-pannello))
+- **Sfondi**: dieci tinte unite da scegliere con un menu, oppure il colore che vuoi ([dettagli](#lo-sfondo))
+- **Configurazione automatica** al primo accesso, senza impostare nulla a mano ([dettagli](#primo-accesso-si-configura-tutto-da-solo))
 
 È un progetto personale. Non è legato né a Bluefin né a driftwm, e per ora è stato provato su due portatili: un ThinkPad T470 e un ThinkPad T16 con monitor esterno.
 
