@@ -7,6 +7,17 @@ C="${XDG_CONFIG_HOME:-$HOME/.config}/driftwm/config.toml"
 mkdir -p "${C%/*}" && touch "$C" || exit 1
 pkill -x -u "$(id -u)" fuzzel && exit 0
 
+# misure adatte allo schermo piu' piccolo acceso: larghezza e altezza reali, tolta la scala
+read -r W H < <(wlr-randr 2>/dev/null | awk '
+  function fine() { if (si && w) { if (!s) s=1; w/=s; h/=s; if (!W || w<W) {W=w; H=h} } si=w=h=s=0 }
+  /^[^[:space:]]/ { fine() }
+  /Enabled: yes/ { si=1 }
+  /current/ { split($1, m, "x"); w=m[1]; h=m[2] }
+  /Scale:/ { s=$2 }
+  END { fine(); printf "%d %d\n", (W ? W : 1366), (H ? H : 768) }')
+W=${W:-1366}; H=${H:-768}
+if [ "$W" -ge 2200 ]; then px=22; elif [ "$W" -ge 1300 ]; then px=18; else px=14; fi
+
 # leggi SEZIONE CHIAVE   (sezione vuota = prima di ogni [sezione])
 leggi() {
   awk -v s="$1" -v k="$2" '
@@ -56,7 +67,8 @@ while true; do
   scelta=$(printf '1  %s  %s\n2  %s  %s\n3  %s  %s\n4  %s  %s\n' \
     "$(spunta $mouse)" "${voci[0]}" "$(spunta $bordo)" "${voci[1]}" \
     "$(spunta $clic)" "${voci[2]}" "$(spunta $attenua)" "${voci[3]}" |
-    fuzzel --dmenu --prompt "$titolo" --width 72 --lines 4) || exit 0
+    fuzzel --dmenu --prompt "$titolo" --font "monospace:pixelsize=$px" \
+      --width 72 --lines 4 --line-height "$((px * 9 / 5))px") || exit 0
 
   prima=$(mktemp) && cp "$C" "$prima" || exit 1
   case "$scelta" in

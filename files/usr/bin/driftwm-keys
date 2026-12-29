@@ -130,5 +130,19 @@ FINE
 if [ "$IT" = 1 ]; then elenco=elenco_it; cerca="Cerca: "; else elenco=elenco_en; cerca="Search: "; fi
 if [ "${1:-}" = "--print" ]; then $elenco; exit; fi
 pkill -x -u "$(id -u)" fuzzel && exit 0
-$elenco | fuzzel --dmenu --prompt "$cerca" --width 104 --lines 25 >/dev/null
+# misure adatte allo schermo piu' piccolo acceso: larghezza e altezza reali, tolta la scala
+read -r W H < <(wlr-randr 2>/dev/null | awk '
+  function fine() { if (si && w) { if (!s) s=1; w/=s; h/=s; if (!W || w<W) {W=w; H=h} } si=w=h=s=0 }
+  /^[^[:space:]]/ { fine() }
+  /Enabled: yes/ { si=1 }
+  /current/ { split($1, m, "x"); w=m[1]; h=m[2] }
+  /Scale:/ { s=$2 }
+  END { fine(); printf "%d %d\n", (W ? W : 1366), (H ? H : 768) }')
+W=${W:-1366}; H=${H:-768}
+if [ "$W" -ge 2200 ]; then px=22; elif [ "$W" -ge 1300 ]; then px=18; else px=14; fi
+riga=$((px * 3 / 2)); righe=$(( (H * 85 / 100 - 60) / riga ))
+# una riga vuota (spazio non separabile) prima di ogni titolo, tranne il primo
+$elenco | awk '/^——/ && NR>1 {print "\302\240"} {print}' |
+  fuzzel --dmenu --prompt "$cerca" --font "monospace:pixelsize=$px" \
+    --width 104 --lines "$righe" --line-height "${riga}px" >/dev/null
 exit 0
