@@ -1,15 +1,15 @@
 # Bluefin Dakota + driftwm
-# Prende l'immagine ufficiale di Dakota e ci aggiunge driftwm, foot, fuzzel
-# e xwayland-satellite. Non sostituisce nessun file di Dakota.
+# Prende l'immagine ufficiale di Dakota e ci aggiunge driftwm, foot, fuzzel,
+# xwayland-satellite, kanshi e wlr-randr. Non sostituisce nessun file di Dakota.
 ARG BASE=ghcr.io/projectbluefin/dakota:stable
 
 # 1) Una Fedora usa e getta: scarica i programmi gia' compilati
 FROM registry.fedoraproject.org/fedora:44 AS fedora
 RUN dnf -y install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys \
- && dnf -y install --setopt=install_weak_deps=False driftwm foot foot-terminfo fuzzel xwayland-satellite patchelf
+ && dnf -y install --setopt=install_weak_deps=False driftwm foot foot-terminfo fuzzel xwayland-satellite kanshi wlr-randr patchelf
 RUN set -eu; \
     mkdir -p /out /libs; \
-    rpm -ql driftwm foot foot-terminfo fuzzel xwayland-satellite > /elenco; \
+    rpm -ql driftwm foot foot-terminfo fuzzel xwayland-satellite kanshi wlr-randr > /elenco; \
     while read -r f; do \
         case "$f" in \
             /usr/share/doc/*|/usr/share/man/*) continue ;; \
@@ -19,7 +19,7 @@ RUN set -eu; \
         if [ -d "$f" ] && [ ! -L "$f" ]; then continue; fi; \
         if [ -e "$f" ]; then cp -a --parents "$f" /out; fi; \
     done < /elenco; \
-    for b in driftwm foot fuzzel xwayland-satellite; do \
+    for b in driftwm foot fuzzel xwayland-satellite kanshi wlr-randr; do \
         ldd "/out/usr/bin/$b" > /ldd.txt; \
         while read -r nome freccia percorso resto; do \
             case "$percorso" in /*) cp -L "$percorso" "/libs/$nome" ;; esac; \
@@ -42,7 +42,7 @@ RUN set -eu; \
     while :; do \
         giro=$((giro+1)); \
         : > /tmp/ldd; \
-        for b in driftwm foot fuzzel xwayland-satellite; do \
+        for b in driftwm foot fuzzel xwayland-satellite kanshi wlr-randr; do \
             if [ -e "/out/usr/bin/$b" ]; then ldd "/out/usr/bin/$b" >> /tmp/ldd 2>&1 || true; fi; \
         done; \
         grep -q 'not found' /tmp/ldd || break; \
