@@ -1,0 +1,19 @@
+#!/bin/bash
+# driftwm-network-fix - run as root by uupd.service before each update.
+# With some VPNs NetworkManager says "limited" even though the internet works,
+# and uupd refuses to update. If the image registry really answers over HTTPS,
+# switch off that check until the next reboot (the file is in /run).
+# With no real internet, or behind a hotel login page, it changes nothing.
+export LC_ALL=C
+F=/run/NetworkManager/conf.d/90-driftwm-connectivity.conf
+stato=$(nmcli networking connectivity check 2>/dev/null)
+case "$stato" in limited|none) ;; *) exit 0 ;; esac
+curl -sS --max-time 15 -o /dev/null https://ghcr.io/v2/ || { echo "No real internet ($stato): nothing changed"; exit 0; }
+mkdir -p "${F%/*}" && printf '[connectivity]\nenabled=false\n' > "$F" && chmod 644 "$F" || exit 1
+nmcli general reload conf || exit 1
+for _ in 1 2 3 4 5; do
+  sleep 1
+  stato=$(nmcli networking connectivity 2>/dev/null)
+  [ "$stato" = full ] && break
+done
+echo "The internet works: connectivity check switched off until reboot (now: $stato)"

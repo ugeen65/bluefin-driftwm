@@ -64,7 +64,9 @@ If the PC does not start, choose the previous entry in the boot menu.
 
 The first time you enter driftwm, the image sets up your session by itself: the panel, a plain grey background, dark window title bars and the extra keys below. Apps follow the light or dark style you chose in GNOME.
 
-This happens only if you have no driftwm configuration yet. If you already have one, nothing is touched: to add what is missing, run this inside driftwm without `sudo`, then log out and back in. It keeps your own settings and backs up your files first.
+When an update brings something new, it is added **by itself** at the next login: your own settings stay, your files are backed up first and a notification tells you. If you removed one of the extra keys, it may come back then. To switch this off: `touch ~/.config/driftwm/no-auto-setup`.
+
+If you wrote your driftwm configuration yourself, nothing is touched. To add what is missing, run this inside driftwm without `sudo`, then log out and back in:
 
 ```bash
 driftwm-setup
@@ -102,8 +104,6 @@ Screenshots are saved in a `Schermate` folder inside your pictures folder, and c
 Press **Super+L** to lock the screen, or use the power button in the panel: it has Lock, Log out, Suspend, Restart and Shut down. The screen turns dark grey with a circle in the middle: type your password and press Enter.
 
 The screen also locks by itself **before every suspend**, so the password is asked when the PC wakes up. It does not lock by itself when you simply stop using the PC.
-
-If the image was installed before this feature, run `driftwm-setup` once, then log out and back in.
 
 ### The background
 
@@ -202,6 +202,7 @@ Your settings go in `~/.config/driftwm/config.toml`. A full example is in `/etc/
 ### Good to know
 
 - **If the lock screen does not accept your password**, unlock from another PC over SSH with `pkill -USR1 swaylock`.
+- **Updates with a VPN**: some VPNs make the system believe there is no internet, and automatic updates stop. Before each update the image checks the real connection and corrects this by itself.
 - **Media keys** may not work yet.
 - **The image is not signed.** Install it only if you trust this repository.
 - **If the build fails**, your PC stays on the last good version and gets no security updates until the build is fixed.
@@ -278,7 +279,9 @@ Se il PC non si avvia, scegli la voce precedente nel menu di avvio.
 
 La prima volta che entri in driftwm, l'immagine prepara la sessione da sola: il pannello, uno sfondo grigio a tinta unita, le barre delle finestre scure e i tasti in più qui sotto. Le app seguono lo stile chiaro o scuro che hai scelto in GNOME.
 
-Succede solo se non hai ancora una configurazione di driftwm. Se ce l'hai già, non viene toccato nulla: per aggiungere quello che manca lancia questo dentro driftwm, senza `sudo`, poi esci e rientra. Mantiene le tue impostazioni e prima salva una copia dei tuoi file.
+Quando un aggiornamento porta una novità, viene aggiunta **da sola** all'accesso successivo: le tue impostazioni restano, prima viene salvata una copia dei file e una notifica ti avvisa. Se avevi tolto uno dei tasti in più, in quel momento può tornare. Per spegnere questa funzione: `touch ~/.config/driftwm/no-auto-setup`.
+
+Se la configurazione di driftwm l'hai scritta tu, non viene toccato nulla. Per aggiungere quello che manca lancia questo dentro driftwm, senza `sudo`, poi esci e rientra:
 
 ```bash
 driftwm-configura
@@ -316,8 +319,6 @@ Le foto finiscono nella cartella `Schermate`, dentro quella delle immagini, e an
 Premi **Super+L** per bloccare lo schermo, oppure usa il pulsante di spegnimento nel pannello: ha Blocca, Disconnetti, Sospendi, Riavvia e Spegni. Lo schermo diventa grigio scuro con un cerchio al centro: scrivi la password e premi Invio.
 
 Lo schermo si blocca da solo anche **prima di ogni sospensione**, quindi al risveglio viene chiesta la password. Non si blocca da solo se semplicemente smetti di usare il PC.
-
-Se hai installato l'immagine prima di questa funzione, lancia `driftwm-configura` una volta, poi esci e rientra.
 
 ### Lo sfondo
 
@@ -416,6 +417,7 @@ Le tue impostazioni vanno in `~/.config/driftwm/config.toml`. Un esempio complet
 ### Da sapere
 
 - **Se lo schermo bloccato non accetta la password**, sblocca da un altro PC via SSH con `pkill -USR1 swaylock`.
+- **Aggiornamenti con la VPN**: alcune VPN fanno credere al sistema che internet non ci sia, e gli aggiornamenti automatici si fermano. Prima di ogni aggiornamento l'immagine controlla la connessione vera e corregge da sola.
 - **I tasti multimediali** potrebbero ancora non rispondere.
 - **L'immagine non è firmata.** Installala solo se ti fidi di questo repository.
 - **Se la costruzione fallisce**, il PC resta sull'ultima versione buona e non riceve aggiornamenti di sicurezza finché non viene sistemata.

@@ -79,6 +79,10 @@ RUN set -eu; \
     test -x /out/usr/bin/driftwm-keys; \
     test -x /out/usr/bin/driftwm-lock; \
     test -x /out/usr/bin/driftwm-idle; \
+    test -x /out/usr/bin/driftwm-network-fix; \
+    test -e /out/usr/lib/systemd/system/uupd.service.d/10-driftwm-network.conf; \
+    test -e /usr/lib/systemd/system/uupd.service; \
+    command -v curl; command -v nmcli; \
     test -x /out/usr/bin/swayidle; \
     test -x /out/usr/bin/driftwm-options; \
     test -e /out/etc/xdg/autostart/driftwm-first-run.desktop; \
