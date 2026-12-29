@@ -16,6 +16,8 @@ It comes ready to use:
 - **Backgrounds**: ten plain colors to pick from a menu, or any color you like ([more](#the-background))
 - **Automatic setup** at the first login, with nothing to configure by hand ([more](#first-login-everything-is-set-up-for-you))
 
+![bluefin-driftwm in use: panel, launcher and windows on the canvas](images/desktop-blue.png)
+
 This is a personal project. It is not affiliated with Bluefin or driftwm, and so far it has been tried on two laptops: a ThinkPad T470 and a ThinkPad T16 with an external monitor.
 
 ### How it works
@@ -72,6 +74,12 @@ driftwm-setup
 
 driftwm only manages windows: it has no panel of its own. This image adds [Noctalia](https://docs.noctalia.dev), the bar at the top of the screen. From there you control the network and VPN, Bluetooth, volume, battery, notifications, and log out or shut down. VPNs show up if they are set up in NetworkManager, as in GNOME Settings.
 
+<table>
+<tr><td align="center" width="33%"><img src="images/panel-network.png" alt="Network and VPN"><br>Network and VPN</td><td align="center" width="33%"><img src="images/panel-audio.png" alt="Audio"><br>Audio</td><td align="center" width="33%"><img src="images/panel-power.png" alt="Power"><br>Power</td></tr>
+</table>
+
+<p align="center"><img src="images/panel-session.png" width="420" alt="Log out, restart, shut down"><br>Log out, restart, shut down</p>
+
 To change the panel, open its own settings with `noctalia msg settings-toggle`.
 
 | Keys | Action |
@@ -94,6 +102,11 @@ Type this in a terminal, then pick a number. The color changes right away:
 ```bash
 driftwm-background
 ```
+
+<table>
+<tr><td align="center" width="50%"><img src="images/desktop-grey.png" alt="Medium grey"><br>Medium grey</td><td align="center" width="50%"><img src="images/desktop-brown.png" alt="Warm brown"><br>Warm brown</td></tr>
+<tr><td align="center"><img src="images/desktop-green.png" alt="Forest green"><br>Forest green</td><td align="center"><img src="images/desktop-black.png" alt="Black"><br>Black</td></tr>
+</table>
 
 You can also set any color directly, for example `driftwm-background a0b0c0`.
 
@@ -170,6 +183,8 @@ Your settings go in `~/.config/driftwm/config.toml`. A full example is in `/etc/
 - **Sfondi**: dieci tinte unite da scegliere con un menu, oppure il colore che vuoi ([dettagli](#lo-sfondo))
 - **Configurazione automatica** al primo accesso, senza impostare nulla a mano ([dettagli](#primo-accesso-si-configura-tutto-da-solo))
 
+![bluefin-driftwm in uso: pannello, menu e finestre sul piano](images/desktop-blue.png)
+
 È un progetto personale. Non è legato né a Bluefin né a driftwm, e per ora è stato provato su due portatili: un ThinkPad T470 e un ThinkPad T16 con monitor esterno.
 
 ### Come funziona
@@ -226,6 +241,12 @@ driftwm-configura
 
 driftwm gestisce solo le finestre: un pannello suo non ce l'ha. Questa immagine aggiunge [Noctalia](https://docs.noctalia.dev), la barra in alto. Da lì comandi rete e VPN, Bluetooth, volume, batteria e notifiche, ed esci o spegni il PC. Le VPN compaiono se sono impostate in NetworkManager, come nelle Impostazioni di GNOME.
 
+<table>
+<tr><td align="center" width="33%"><img src="images/panel-network.png" alt="Rete e VPN"><br>Rete e VPN</td><td align="center" width="33%"><img src="images/panel-audio.png" alt="Audio"><br>Audio</td><td align="center" width="33%"><img src="images/panel-power.png" alt="Energia"><br>Energia</td></tr>
+</table>
+
+<p align="center"><img src="images/panel-session.png" width="420" alt="Esci, riavvia, spegni"><br>Esci, riavvia, spegni</p>
+
 Per cambiare il pannello apri le sue impostazioni con `noctalia msg settings-toggle`.
 
 | Tasti | Cosa fa |
@@ -248,6 +269,11 @@ Scrivi questo in un terminale e scegli un numero. Il colore cambia subito:
 ```bash
 sfondi
 ```
+
+<table>
+<tr><td align="center" width="50%"><img src="images/desktop-grey.png" alt="Grigio medio"><br>Grigio medio</td><td align="center" width="50%"><img src="images/desktop-brown.png" alt="Marrone caldo"><br>Marrone caldo</td></tr>
+<tr><td align="center"><img src="images/desktop-green.png" alt="Verde bosco"><br>Verde bosco</td><td align="center"><img src="images/desktop-black.png" alt="Nero"><br>Nero</td></tr>
+</table>
 
 Puoi anche mettere un colore qualsiasi, per esempio `sfondi a0b0c0`.
 
@@ -316,4 +342,4 @@ Le tue impostazioni vanno in `~/.config/driftwm/config.toml`. Un esempio complet
 
 **Credits / Crediti:** [Bluefin](https://projectbluefin.io) · [driftwm](https://github.com/malbiruk/driftwm) (GPL-3.0-or-later) · [Terra](https://terra.fyralabs.com) · foot · fuzzel · xwayland-satellite
 
-*The pictures are illustrations, not screenshots. / Le immagini sono illustrazioni, non foto dello schermo.*
+*Screenshots taken on a ThinkPad T16; private content is blurred and network names are replaced. The diagrams are illustrations. / Foto dello schermo fatte su un ThinkPad T16; i contenuti privati sono sfocati e i nomi delle reti sostituiti. Gli schemi sono illustrazioni.*
