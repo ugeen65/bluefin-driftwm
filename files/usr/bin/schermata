@@ -1,0 +1,36 @@
+#!/bin/bash
+# schermata - foto dello schermo in driftwm, con gli stessi tasti di GNOME
+#   schermata area      trascini una zona, oppure un clic per lo schermo intero
+#   schermata schermo   tutto lo schermo
+#   schermata finestra  solo la finestra attiva
+# Salva in Immagini/Schermate e copia negli appunti.
+export LC_ALL=C.UTF-8
+
+immagini=$(xdg-user-dir PICTURES 2>/dev/null)
+[ -n "$immagini" ] && [ "$immagini" != "$HOME" ] || immagini="$HOME/Immagini"
+cartella="$immagini/Schermate"
+mkdir -p "$cartella" || exit 1
+file="$cartella/Schermata da $(date '+%Y-%m-%d %H-%M-%S').png"
+
+case "${1:-area}" in
+  area)
+    pgrep -x slurp >/dev/null && exit 0          # selezione gia' aperta
+    zona=$(slurp -d -o -b 00000066 -c 62a0eaff) || exit 0   # Esc annulla
+    sleep 0.2                                    # lascia sparire la selezione
+    grim -g "$zona" "$file" || exit 1 ;;
+  schermo)
+    if command -v grim >/dev/null; then
+      grim "$file" || exit 1
+    else
+      driftwm msg screenshot -o "$file" >/dev/null || exit 1
+    fi ;;
+  finestra)
+    driftwm msg screenshot window -o "$file" >/dev/null || exit 1 ;;
+  *)
+    echo "Uso: schermata area|schermo|finestra"; exit 2 ;;
+esac
+
+if command -v wl-copy >/dev/null; then
+  wl-copy --type image/png < "$file"
+fi
+echo "$file"

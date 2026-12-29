@@ -18,7 +18,7 @@ This is a personal project. It is not affiliated with Bluefin or driftwm, and so
 
 Dakota has no `dnf` and no `rpm-ostree`, so programs cannot simply be added to the system. This repository builds a new image instead:
 
-1. The `Containerfile` starts from the official Dakota image and adds driftwm, the foot terminal, the fuzzel launcher, xwayland-satellite (for X11 apps), kanshi and wlr-randr (monitors), and grim, slurp and wl-clipboard (screenshots). It never replaces a file that Dakota already ships.
+1. The `Containerfile` starts from the official Dakota image and adds driftwm, the foot terminal, the fuzzel launcher, xwayland-satellite (for X11 apps), kanshi and wlr-randr (monitors), grim, slurp and wl-clipboard (screenshots), Noctalia (panel) and swaylock (screen lock). It never replaces a file that Dakota already ships.
 2. Every night GitHub checks for a new Dakota. If there is one, it rebuilds the image.
 3. If a library is missing, the build stops and nothing reaches your PC.
 
@@ -49,6 +49,25 @@ systemctl reboot
 ```
 
 If the PC does not start, choose the previous entry in the boot menu.
+
+### Panel and dark colors
+
+Run this once inside driftwm, without `sudo`, then log out and back in:
+
+```bash
+driftwm-configura
+```
+
+It adds the Noctalia panel (network, VPN, audio, Bluetooth, battery, notifications), dark colors and a few extra keys. It keeps the keys you already set and saves a copy of your files first.
+
+| Keys | Action |
+|---|---|
+| Super+S | control center |
+| Super+I | GNOME Settings |
+| Print | screenshot of an area, or click for the whole screen |
+| Shift+Print | screenshot of the whole screen |
+| Alt+Print | screenshot of the active window |
+| Super+L | lock the screen |
 
 ### Using driftwm
 
@@ -106,8 +125,8 @@ Your settings go in `~/.config/driftwm/config.toml`. A full example is in `/etc/
 
 ### Good to know
 
-- **No screen lock yet.** Super+L does nothing, because swaylock is not included. Do not leave the PC unattended in this session.
-- **Screenshots** go to the clipboard: Print for the whole screen, Shift+Print for an area.
+- **The panel and the screen lock are new** and still being tested. The lock screen is plain black: type your password and press Enter. If it does not accept it, unlock from another PC over SSH with `pkill -USR1 swaylock`.
+- **Screenshots** before running `driftwm-configura` go only to the clipboard: Print for the whole screen, Shift+Print for an area.
 - **Brightness and media keys** may not work yet.
 - **The image is not signed.** Install it only if you trust this repository.
 - **If the build fails**, your PC stays on the last good version and gets no security updates until the build is fixed.
@@ -126,7 +145,7 @@ Your settings go in `~/.config/driftwm/config.toml`. A full example is in `/etc/
 
 Dakota non ha né `dnf` né `rpm-ostree`, quindi non si possono aggiungere programmi al sistema nel modo classico. Questo repository costruisce invece un'immagine nuova:
 
-1. Il `Containerfile` parte dall'immagine ufficiale di Dakota e aggiunge driftwm, il terminale foot, il menu fuzzel, xwayland-satellite (per le app X11), kanshi e wlr-randr (monitor), e grim, slurp e wl-clipboard (cattura schermo). Non sostituisce mai un file già presente in Dakota.
+1. Il `Containerfile` parte dall'immagine ufficiale di Dakota e aggiunge driftwm, il terminale foot, il menu fuzzel, xwayland-satellite (per le app X11), kanshi e wlr-randr (monitor), grim, slurp e wl-clipboard (cattura schermo), Noctalia (pannello) e swaylock (blocco schermo). Non sostituisce mai un file già presente in Dakota.
 2. Ogni notte GitHub controlla se è uscita una Dakota nuova. Se c'è, rifà l'immagine.
 3. Se manca una libreria, la costruzione si ferma e al PC non arriva nulla.
 
@@ -157,6 +176,25 @@ systemctl reboot
 ```
 
 Se il PC non si avvia, scegli la voce precedente nel menu di avvio.
+
+### Pannello e colori scuri
+
+Lancia questo una volta dentro driftwm, senza `sudo`, poi esci e rientra:
+
+```bash
+driftwm-configura
+```
+
+Aggiunge il pannello Noctalia (rete, VPN, audio, Bluetooth, batteria, notifiche), i colori scuri e qualche tasto in più. Non tocca i tasti che hai già scelto e prima salva una copia dei tuoi file.
+
+| Tasti | Cosa fa |
+|---|---|
+| Super+S | centro di controllo |
+| Super+I | Impostazioni di GNOME |
+| Stamp | fotografa una zona, o tutto lo schermo con un clic |
+| Shift+Stamp | fotografa tutto lo schermo |
+| Alt+Stamp | fotografa la finestra attiva |
+| Super+L | blocca lo schermo |
 
 ### Usare driftwm
 
@@ -214,8 +252,8 @@ Le tue impostazioni vanno in `~/.config/driftwm/config.toml`. Un esempio complet
 
 ### Da sapere
 
-- **Manca ancora il blocco schermo.** Super+L non fa nulla, perché swaylock non è incluso. In questa sessione non lasciare il PC incustodito.
-- **La cattura schermo** finisce negli appunti: Stamp per tutto lo schermo, Shift+Stamp per una zona.
+- **Il pannello e il blocco schermo sono nuovi** e ancora in prova. Lo schermo bloccato è tutto nero: scrivi la password e premi Invio. Se non la accetta, sblocca da un altro PC via SSH con `pkill -USR1 swaylock`.
+- **La cattura schermo**, prima di lanciare `driftwm-configura`, finisce solo negli appunti: Stamp per tutto lo schermo, Shift+Stamp per una zona.
 - **Luminosità e tasti multimediali** potrebbero ancora non rispondere.
 - **L'immagine non è firmata.** Installala solo se ti fidi di questo repository.
 - **Se la costruzione fallisce**, il PC resta sull'ultima versione buona e non riceve aggiornamenti di sicurezza finché non viene sistemata.
