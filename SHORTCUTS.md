@@ -10,6 +10,7 @@ The screen is a window onto an endless canvas: you move around and zoom. **If yo
 |---|---|
 | **Super+Enter** | terminal |
 | **Super+D** | application menu |
+| **Super+K** | show the shortcuts; type to search |
 | **Super+Q** | close window |
 | **Alt+Tab** | next window |
 | **Alt+Shift+Tab** | previous window |

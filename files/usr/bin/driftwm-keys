@@ -1,0 +1,132 @@
+#!/bin/bash
+# driftwm-keys (scorciatoie) - searchable list of the shortcuts, bound to Super+K
+# Press Super+K again, or Esc, to close it.
+case "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" in it*) IT=1 ;; *) IT=0 ;; esac
+
+elenco_en() { cat <<'FINE'
+—— PROGRAMS AND WINDOWS ——
+Super+Enter                       terminal
+Super+D                           application menu
+Super+K                           show the shortcuts; type to search
+Super+Q                           close window
+Alt+Tab                           next window
+Alt+Shift+Tab                     previous window
+Super+C                           center window
+Super+M                           fit window to screen
+Super+F                           full screen
+Super+T                           pin window to screen
+Super+Shift+arrows                move window
+Super+Alt+arrows                  send window to another monitor
+Super+Ctrl+Shift+Q                quit and go back to login
+—— MOVING ACROSS THE CANVAS ——
+Super+arrows                      go to nearest window
+Super+Ctrl+arrows                 move across the canvas
+Super+A                           go to the starting point and back
+Super+Shift+1…4                   save position
+Super+1…4                         go to saved position
+—— ZOOM ——
+Super+W                           show all windows
+Super+Z or Super+0                normal zoom
+Super+=                           zoom in
+Super+-                           zoom out
+—— PANEL AND SETTINGS ——
+Super+S                           control center: network, VPN, audio, battery
+Super+I                           GNOME Settings
+Super+L                           lock the screen (new, still being tested)
+—— SCREENSHOTS ——
+Print                             drag to select an area, or click for the whole screen; Esc cancels
+Shift+Print                       whole screen
+Alt+Print                         active window
+—— MOUSE ——
+Alt+left drag                     move window
+Alt+right drag                    resize window
+Alt+middle click                  fit window to screen
+Super+middle click                full screen
+Drag the background               move across the canvas
+Super+left drag                   move across the canvas, even over windows
+Wheel on the background           zoom
+Super+wheel                       zoom anywhere
+—— TOUCHPAD ——
+2-finger swipe on the background  move across the canvas
+2-finger pinch on the background  zoom
+3-finger swipe                    move across the canvas
+3-finger pinch                    zoom
+Alt+3-finger swipe                resize window
+4-finger swipe                    go to nearest window
+4-finger pinch in                 show all windows
+4-finger pinch out                go to the starting point and back
+4-finger hold                     center window
+—— TERMINAL COMMANDS ——
+driftwm-background                choose the background color
+driftwm-setup                     add missing settings, after a backup
+driftwm --check-config            check the configuration file
+ujust update                      update the system
+FINE
+}
+
+elenco_it() { cat <<'FINE'
+—— PROGRAMMI E FINESTRE ——
+Super+Invio                       terminale
+Super+D                           menu applicazioni
+Super+K                           mostra le scorciatoie; scrivi per cercare
+Super+Q                           chiude la finestra
+Alt+Tab                           finestra successiva
+Alt+Shift+Tab                     finestra precedente
+Super+C                           centra la finestra
+Super+M                           adatta la finestra allo schermo
+Super+F                           schermo intero
+Super+T                           fissa la finestra allo schermo
+Super+Shift+frecce                sposta la finestra
+Super+Alt+frecce                  manda la finestra a un altro monitor
+Super+Ctrl+Shift+Q                esce e torna al login
+—— MUOVERSI SUL PIANO ——
+Super+frecce                      va alla finestra più vicina
+Super+Ctrl+frecce                 si muove sul piano
+Super+A                           va al punto di partenza e ritorno
+Super+Shift+1…4                   memorizza la posizione
+Super+1…4                         torna alla posizione memorizzata
+—— ZOOM ——
+Super+W                           mostra tutte le finestre
+Super+Z o Super+0                 zoom normale
+Super+=                           ingrandisce
+Super+-                           rimpicciolisce
+—— PANNELLO E IMPOSTAZIONI ——
+Super+S                           centro di controllo: rete, VPN, audio, batteria
+Super+I                           Impostazioni di GNOME
+Super+L                           blocca lo schermo (nuovo, ancora in prova)
+—— FOTO DELLO SCHERMO ——
+Stamp                             trascini una zona, oppure un clic per tutto lo schermo; Esc annulla
+Shift+Stamp                       tutto lo schermo
+Alt+Stamp                         solo la finestra attiva
+—— MOUSE ——
+Alt+trascina col sinistro         sposta la finestra
+Alt+trascina col destro           ridimensiona la finestra
+Alt+clic centrale                 adatta la finestra allo schermo
+Super+clic centrale               schermo intero
+Trascina lo sfondo                si muove sul piano
+Super+trascina col sinistro       si muove sul piano, anche sopra le finestre
+Rotella sullo sfondo              zoom
+Super+rotella                     zoom ovunque
+—— TOUCHPAD ——
+2 dita, scorri sullo sfondo       si muove sul piano
+2 dita, pizzica sullo sfondo      zoom
+3 dita, scorri                    si muove sul piano
+3 dita, pizzica                   zoom
+Alt+3 dita, scorri                ridimensiona la finestra
+4 dita, scorri                    va alla finestra più vicina
+4 dita, chiudi                    mostra tutte le finestre
+4 dita, apri                      va al punto di partenza e ritorno
+4 dita, tieni fermo               centra la finestra
+—— COMANDI DA TERMINALE ——
+sfondi                            sceglie il colore dello sfondo
+driftwm-configura                 aggiunge le impostazioni che mancano, dopo una copia
+driftwm --check-config            controlla il file di configurazione
+ujust update                      aggiorna il sistema
+FINE
+}
+
+if [ "$IT" = 1 ]; then elenco=elenco_it; cerca="Cerca: "; else elenco=elenco_en; cerca="Search: "; fi
+if [ "${1:-}" = "--print" ]; then $elenco; exit; fi
+pkill -x -u "$(id -u)" fuzzel && exit 0
+$elenco | fuzzel --dmenu --prompt "$cerca" --width 104 --lines 25 >/dev/null
+exit 0

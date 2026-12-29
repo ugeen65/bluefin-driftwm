@@ -47,6 +47,7 @@ elif flatpak info app.devsuite.Ptyxis >/dev/null 2>&1; then
   tasto "mod+return" "exec flatpak run app.devsuite.Ptyxis --new-window"
 fi
 tasto "mod+s" "spawn noctalia msg panel-toggle control-center"
+tasto "mod+k" "spawn driftwm-keys"
 tasto "mod+i" "exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center"
 tasto "Print" "spawn schermata area"
 tasto "shift+Print" "spawn schermata schermo"

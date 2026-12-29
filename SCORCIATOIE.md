@@ -10,6 +10,7 @@ Lo schermo è una finestra su un piano infinito: ci si sposta e si fa zoom. **Se
 |---|---|
 | **Super+Invio** | terminale |
 | **Super+D** | menu applicazioni |
+| **Super+K** | mostra le scorciatoie; scrivi per cercare |
 | **Super+Q** | chiude la finestra |
 | **Alt+Tab** | finestra successiva |
 | **Alt+Shift+Tab** | finestra precedente |
