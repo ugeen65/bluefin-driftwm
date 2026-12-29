@@ -37,7 +37,7 @@ sudo bootc switch ghcr.io/ugeen65/bluefin-driftwm:latest
 systemctl reboot
 ```
 
-At login, click your name, open the gear menu at the bottom right and choose **driftwm**. After that, update as usual with `ujust update`.
+At login, click your name, open the gear menu at the bottom right and choose **driftwm**. The panel appears by itself. After that, update as usual with `ujust update`.
 
 ### Go back
 
@@ -50,15 +50,23 @@ systemctl reboot
 
 If the PC does not start, choose the previous entry in the boot menu.
 
-### Panel and dark colors
+### First login: everything is set up for you
 
-Run this once inside driftwm, without `sudo`, then log out and back in:
+The first time you enter driftwm, the image sets up your session by itself: the panel, a plain grey background, dark window title bars and the extra keys below. Apps follow the light or dark style you chose in GNOME.
+
+This happens only if you have no driftwm configuration yet. If you already have one, nothing is touched: to add what is missing, run this inside driftwm without `sudo`, then log out and back in. It keeps your own settings and backs up your files first.
 
 ```bash
-driftwm-configura
+driftwm-setup
 ```
 
-It adds the Noctalia panel (network, VPN, audio, Bluetooth, battery, notifications), dark colors and a few extra keys. It keeps the keys you already set and saves a copy of your files first.
+### The panel
+
+![The Noctalia panel](images/panel-en.png)
+
+driftwm only manages windows: it has no panel of its own. This image adds [Noctalia](https://docs.noctalia.dev), the bar at the top of the screen. From there you control the network and VPN, Bluetooth, volume, battery, notifications, and log out or shut down. VPNs show up if they are set up in NetworkManager, as in GNOME Settings.
+
+To change the panel, open its own settings with `noctalia msg settings-toggle`.
 
 | Keys | Action |
 |---|---|
@@ -68,6 +76,20 @@ It adds the Noctalia panel (network, VPN, audio, Bluetooth, battery, notificatio
 | Shift+Print | screenshot of the whole screen |
 | Alt+Print | screenshot of the active window |
 | Super+L | lock the screen |
+
+Screenshots are saved in a `Schermate` folder inside your pictures folder, and copied to the clipboard.
+
+### The background
+
+![Ten backgrounds to choose from](images/backgrounds-en.png)
+
+Type this in a terminal, then pick a number. The color changes right away:
+
+```bash
+driftwm-background
+```
+
+You can also set any color directly, for example `driftwm-background a0b0c0`.
 
 ### Using driftwm
 
@@ -125,9 +147,8 @@ Your settings go in `~/.config/driftwm/config.toml`. A full example is in `/etc/
 
 ### Good to know
 
-- **The panel and the screen lock are new** and still being tested. The lock screen is plain black: type your password and press Enter. If it does not accept it, unlock from another PC over SSH with `pkill -USR1 swaylock`.
-- **Screenshots** before running `driftwm-configura` go only to the clipboard: Print for the whole screen, Shift+Print for an area.
-- **Brightness and media keys** may not work yet.
+- **The screen lock is new** and still being tested. The screen goes plain black: type your password and press Enter. If it does not accept it, unlock from another PC over SSH with `pkill -USR1 swaylock`.
+- **Media keys** may not work yet.
 - **The image is not signed.** Install it only if you trust this repository.
 - **If the build fails**, your PC stays on the last good version and gets no security updates until the build is fixed.
 
@@ -164,7 +185,7 @@ sudo bootc switch ghcr.io/ugeen65/bluefin-driftwm:latest
 systemctl reboot
 ```
 
-Al login clicca sul tuo nome, apri l'ingranaggio in basso a destra e scegli **driftwm**. Da lì in poi aggiorni come sempre, con `ujust update`.
+Al login clicca sul tuo nome, apri l'ingranaggio in basso a destra e scegli **driftwm**. Il pannello compare da solo. Da lì in poi aggiorni come sempre, con `ujust update`.
 
 ### Tornare indietro
 
@@ -177,15 +198,23 @@ systemctl reboot
 
 Se il PC non si avvia, scegli la voce precedente nel menu di avvio.
 
-### Pannello e colori scuri
+### Primo accesso: si configura tutto da solo
 
-Lancia questo una volta dentro driftwm, senza `sudo`, poi esci e rientra:
+La prima volta che entri in driftwm, l'immagine prepara la sessione da sola: il pannello, uno sfondo grigio a tinta unita, le barre delle finestre scure e i tasti in più qui sotto. Le app seguono lo stile chiaro o scuro che hai scelto in GNOME.
+
+Succede solo se non hai ancora una configurazione di driftwm. Se ce l'hai già, non viene toccato nulla: per aggiungere quello che manca lancia questo dentro driftwm, senza `sudo`, poi esci e rientra. Mantiene le tue impostazioni e prima salva una copia dei tuoi file.
 
 ```bash
 driftwm-configura
 ```
 
-Aggiunge il pannello Noctalia (rete, VPN, audio, Bluetooth, batteria, notifiche), i colori scuri e qualche tasto in più. Non tocca i tasti che hai già scelto e prima salva una copia dei tuoi file.
+### Il pannello
+
+![Il pannello Noctalia](images/panel-it.png)
+
+driftwm gestisce solo le finestre: un pannello suo non ce l'ha. Questa immagine aggiunge [Noctalia](https://docs.noctalia.dev), la barra in alto. Da lì comandi rete e VPN, Bluetooth, volume, batteria e notifiche, ed esci o spegni il PC. Le VPN compaiono se sono impostate in NetworkManager, come nelle Impostazioni di GNOME.
+
+Per cambiare il pannello apri le sue impostazioni con `noctalia msg settings-toggle`.
 
 | Tasti | Cosa fa |
 |---|---|
@@ -195,6 +224,20 @@ Aggiunge il pannello Noctalia (rete, VPN, audio, Bluetooth, batteria, notifiche)
 | Shift+Stamp | fotografa tutto lo schermo |
 | Alt+Stamp | fotografa la finestra attiva |
 | Super+L | blocca lo schermo |
+
+Le foto finiscono nella cartella `Schermate`, dentro quella delle immagini, e anche negli appunti.
+
+### Lo sfondo
+
+![Dieci sfondi tra cui scegliere](images/backgrounds-it.png)
+
+Scrivi questo in un terminale e scegli un numero. Il colore cambia subito:
+
+```bash
+sfondi
+```
+
+Puoi anche mettere un colore qualsiasi, per esempio `sfondi a0b0c0`.
 
 ### Usare driftwm
 
@@ -252,9 +295,8 @@ Le tue impostazioni vanno in `~/.config/driftwm/config.toml`. Un esempio complet
 
 ### Da sapere
 
-- **Il pannello e il blocco schermo sono nuovi** e ancora in prova. Lo schermo bloccato è tutto nero: scrivi la password e premi Invio. Se non la accetta, sblocca da un altro PC via SSH con `pkill -USR1 swaylock`.
-- **La cattura schermo**, prima di lanciare `driftwm-configura`, finisce solo negli appunti: Stamp per tutto lo schermo, Shift+Stamp per una zona.
-- **Luminosità e tasti multimediali** potrebbero ancora non rispondere.
+- **Il blocco schermo è nuovo** e ancora in prova. Lo schermo diventa tutto nero: scrivi la password e premi Invio. Se non la accetta, sblocca da un altro PC via SSH con `pkill -USR1 swaylock`.
+- **I tasti multimediali** potrebbero ancora non rispondere.
 - **L'immagine non è firmata.** Installala solo se ti fidi di questo repository.
 - **Se la costruzione fallisce**, il PC resta sull'ultima versione buona e non riceve aggiornamenti di sicurezza finché non viene sistemata.
 

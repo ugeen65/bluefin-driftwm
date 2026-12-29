@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=driftwm first run
+Name[it]=Primo avvio di driftwm
+Exec=/usr/bin/driftwm-configura --first-run
+OnlyShowIn=driftwm;
+NoDisplay=true

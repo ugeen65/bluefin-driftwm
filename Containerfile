@@ -33,7 +33,7 @@ RUN set -eu; \
     rm -f /out/etc/pam.d/swaylock; \
     mkdir -p /out/usr/lib/pam.d; \
     printf 'auth     include  password-auth\naccount  include  password-auth\n' > /out/usr/lib/pam.d/swaylock
-# Script di questo repository: schermata e driftwm-configura
+# Script di questo repository: schermata, driftwm-configura, driftwm-background e primo avvio
 COPY files/ /out/
 
 # 2) Controllo dentro Dakota: aggiunge solo le librerie che le mancano.
@@ -75,6 +75,8 @@ RUN set -eu; \
     test -d /out/usr/share/noctalia; \
     test -x /out/usr/bin/schermata; \
     test -x /out/usr/bin/driftwm-configura; \
+    test -x /out/usr/bin/driftwm-background; \
+    test -e /out/etc/xdg/autostart/driftwm-first-run.desktop; \
     /out/usr/bin/driftwm --version; \
     /out/usr/bin/noctalia --version; \
     echo "Controllo superato"

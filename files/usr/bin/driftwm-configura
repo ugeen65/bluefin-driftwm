@@ -1,14 +1,25 @@
 #!/bin/bash
-# driftwm-configura - prepara la sessione driftwm per l'utente
-# Sets up the driftwm session for the current user.
+# driftwm-configura (driftwm-setup) - prepara la sessione driftwm per l'utente
+# Sets up the driftwm session for the current user: panel, dark colours,
+# background, keys. It only adds what is missing and backs up your files first.
+#
+# Al primo accesso in driftwm parte da solo (--first-run), ma soltanto se
+# l'utente non ha ancora una sua configurazione.
 #
 # Aggiunge solo quello che manca: i tasti e le scelte gia' presenti restano.
 # Prima di ogni modifica salva una copia dei file in ~/driftwm-prima-DATA.
 set -u
-[ "$(id -u)" -ne 0 ] || { echo "Lancialo senza sudo."; exit 1; }
+case "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" in it*) IT=1 ;; *) IT=0 ;; esac
+t() { if [ "$IT" = 1 ]; then printf '%s\n' "$2"; else printf '%s\n' "$1"; fi; }
+[ "$(id -u)" -ne 0 ] || { t "Run it without sudo." "Lancialo senza sudo."; exit 1; }
 
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}"
 D="$CONF/driftwm/config.toml"
+PRIMO=0
+if [ "${1:-}" = "--first-run" ]; then
+  [ -e "$D" ] && exit 0
+  PRIMO=1
+fi
 COPIA="$HOME/driftwm-prima-$(date +%Y%m%d-%H%M%S)"
 
 mkdir -p "$CONF/driftwm" "$CONF/noctalia" "$CONF/fuzzel" "$CONF/xdg-desktop-portal" "$COPIA" || exit 1
@@ -101,14 +112,27 @@ org.freedesktop.impl.portal.Secret=gnome-keyring
 org.freedesktop.impl.portal.Inhibit=none
 EOF
 
+# --- sfondo --------------------------------------------------------------------
+grep -q '^\[background\]' "$D" || driftwm-background b4b4b4 >/dev/null 2>&1
+
 # --- controllo ---------------------------------------------------------------
-if driftwm --config "$D" --check-config; then
-  echo
-  echo "Fatto. Esci da driftwm (Super+Ctrl+Shift+Q) e rientra."
-  echo "La copia dei file di prima e' in: $COPIA"
-else
+if ! driftwm --config "$D" --check-config; then
   cp "$COPIA/driftwm/config.toml" "$D" 2>/dev/null || : > "$D"
   echo
-  echo "La configurazione aveva un errore: ho rimesso quella di prima."
+  t "The configuration had an error, so I put the previous one back." \
+    "La configurazione aveva un errore: ho rimesso quella di prima."
   exit 1
 fi
+
+if [ "$PRIMO" = 1 ]; then
+  # applica subito tutto, senza dover uscire e rientrare
+  driftwm msg action reload-config
+  systemctl --user try-restart xdg-desktop-portal.service
+  exec noctalia
+fi
+
+echo
+t "Done. Leave driftwm (Super+Ctrl+Shift+Q) and log in again." \
+  "Fatto. Esci da driftwm (Super+Ctrl+Shift+Q) e rientra."
+t "To change the background: driftwm-background" "Per cambiare lo sfondo: sfondi"
+t "Your previous files are in: $COPIA" "La copia dei file di prima e' in: $COPIA"

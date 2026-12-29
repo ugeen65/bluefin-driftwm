@@ -1,0 +1,59 @@
+#!/bin/bash
+# driftwm-background (sfondi) - plain colour background for driftwm
+#   driftwm-background           menu
+#   driftwm-background b4b4b4    set a colour directly
+case "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" in it*) IT=1 ;; *) IT=0 ;; esac
+export LC_ALL=C.UTF-8
+d="${XDG_CONFIG_HOME:-$HOME/.config}/driftwm"
+C="$d/config.toml"
+t() { if [ "$IT" = 1 ]; then printf '%s' "$2"; else printf '%s' "$1"; fi; }
+
+imposta() { # imposta RRGGBB
+  local c=${1,,} rgb
+  rgb=$(awk -v r=$((16#${c:0:2})) -v g=$((16#${c:2:2})) -v b=$((16#${c:4:2})) \
+    'BEGIN{printf "%.4f, %.4f, %.4f", r/255, g/255, b/255}')
+  mkdir -p "$d" && touch "$C" || return 1
+  if ! grep -q '^\[background\]' "$C"; then
+    cp "$C" "$C.before-background"
+    printf '\n[background]\ntype = "shader"\npath = "%s"\n' "$d/sfondo.glsl" >> "$C"
+  elif ! grep -q 'sfondo\.glsl' "$C"; then
+    echo "$(t 'You already set a background here, so I left it alone:' "Hai gia' uno sfondo impostato qui, non l'ho toccato:") $C"
+    return 1
+  fi
+  printf 'precision mediump float;\nvoid main() {\n    gl_FragColor = vec4(%s, 1.0);\n}\n' "$rgb" > "$d/sfondo.glsl"
+  echo "$c" > "$d/sfondo.colore"
+  driftwm msg action reload-config >/dev/null 2>&1 ||
+    echo "   $(t 'Saved. You will see it in driftwm.' 'Salvato. Lo vedrai in driftwm.')"
+}
+
+if [ $# -gt 0 ]; then
+  if [[ ${1#\#} =~ ^[0-9a-fA-F]{6}$ ]]; then imposta "${1#\#}"; exit; fi
+  echo "$(t 'Usage:' 'Uso:') ${0##*/} [b4b4b4]"; exit 1
+fi
+
+col=(d0d0d0 b4b4b4 999999 808080 3a3a3a 1e1e1e 000000 1b2a41 24382c 3b2f2a)
+if [ "$IT" = 1 ]; then
+  nomi=("Grigio molto chiaro" "Grigio chiaro" "Grigio" "Grigio medio" "Grigio scuro" "Quasi nero" "Nero" "Blu notte" "Verde bosco" "Marrone caldo")
+else
+  nomi=("Very light grey" "Light grey" "Grey" "Medium grey" "Dark grey" "Almost black" "Black" "Night blue" "Forest green" "Warm brown")
+fi
+while true; do
+  ora=$(cat "$d/sfondo.colore" 2>/dev/null)
+  printf '\n  %s\n\n' "$(t 'DRIFTWM BACKGROUND' 'SFONDO DI DRIFTWM')"
+  for i in "${!col[@]}"; do
+    c=${col[i]}; segno=""
+    [ "$c" = "$ora" ] && segno="  <-- $(t 'current' 'in uso')"
+    printf '  %2d)  \e[48;2;%d;%d;%dm        \e[0m  %-20s %s%s\n' $((i+1)) \
+      $((16#${c:0:2})) $((16#${c:2:2})) $((16#${c:4:2})) "${nomi[i]}" "$c" "$segno"
+  done
+  printf '\n   %s ' "$(t 'Number, or a code like a0b0c0. Enter to quit:' 'Numero, oppure un codice come a0b0c0. Invio per uscire:')"
+  read -r s || { echo; exit 0; }
+  [ -z "$s" ] && exit 0
+  if [[ $s =~ ^[0-9]{1,2}$ ]] && ((10#$s >= 1 && 10#$s <= ${#col[@]})); then
+    imposta "${col[10#$s-1]}" || exit 1
+  elif [[ ${s#\#} =~ ^[0-9a-fA-F]{6}$ ]]; then
+    imposta "${s#\#}" || exit 1
+  else
+    printf '\n   %s 1-%d\n' "$(t 'Not valid. Choose a number:' 'Non va bene. Scegli un numero:')" "${#col[@]}"
+  fi
+done
