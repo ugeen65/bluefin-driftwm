@@ -10,7 +10,7 @@
 
 [Bluefin Dakota](https://docs.projectbluefin.io/dakota/) with the [driftwm](https://driftwm.dev) window manager built in. You get the same immutable system, with one more session to choose at login. GNOME stays where it is.
 
-This is a personal project. It is not affiliated with Bluefin or driftwm, and so far it has been tried on one ThinkPad T470.
+This is a personal project. It is not affiliated with Bluefin or driftwm, and so far it has been tried on two laptops: a ThinkPad T470 and a ThinkPad T16 with an external monitor.
 
 ### How it works
 
@@ -118,7 +118,7 @@ Your settings go in `~/.config/driftwm/config.toml`. A full example is in `/etc/
 
 [Bluefin Dakota](https://docs.projectbluefin.io/dakota/) con dentro il window manager [driftwm](https://driftwm.dev). Il sistema immutabile è lo stesso, con una sessione in più da scegliere al login. GNOME resta al suo posto.
 
-È un progetto personale. Non è legato né a Bluefin né a driftwm, e per ora è stato provato su un solo ThinkPad T470.
+È un progetto personale. Non è legato né a Bluefin né a driftwm, e per ora è stato provato su due portatili: un ThinkPad T470 e un ThinkPad T16 con monitor esterno.
 
 ### Come funziona
 
